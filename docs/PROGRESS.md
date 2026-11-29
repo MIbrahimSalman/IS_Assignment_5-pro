@@ -39,21 +39,26 @@ observed; the success is reported via 40112 + 5501. Say so honestly in the repor
    (`04b_agent_control_typo.txt`).
 3. Sandbox-only workarounds (not needed on Docker Desktop) — see `SESSION_SETUP.md`.
 
-## Remaining (in order)
-1. Bring lab up (`SESSION_SETUP.md`), confirm both agents **Active**.
-2. Note line count of `alerts.json` before each attack so alerts can be attributed per attack.
-3. Attack B (SQLi) → transcript `terminal/10_*`, alert summary, viewer screenshot.
-4. Attack C (ransomware) → transcript `terminal/11_*`, alert summary, viewer screenshot.
-   If 100100/100101 don't fire, tune frequency/timeframe (Task 3), restart manager, rerun; record both runs.
-5. `tail` of `alerts.log` excerpts for each attack as text evidence.
-6. `docker compose down` (wrap-up) transcript.
-7. Write exfiltration answer (concept: agent-side network/process telemetry e.g. auditd or
-   Sysmon-for-Linux style syscalls on reads of the folder + outbound connects, localfile to ship
-   audit log; manager rules correlating file access by a process with that process opening an
-   outbound connection / unusual bytes out; optional active response). Keep brief.
-8. Build `report/` (LaTeX), compile, rasterise and inspect every page, fix, deliver `.tex` + `.pdf`.
-9. Update this file and commit/push after each milestone.
+## Completed after the handoff (same session)
+| Step | Result | Evidence |
+|---|---|---|
+| 4B. SQL injection | 31103 x9, 31152 (lvl 10), 31122 x18, 31162 (lvl 10) | `terminal/10_*`, `10b_*`, `16_*`, `screenshots/05_*` |
+| 4C. Ransomware run 1 (shipped rule) | only 100101 x4; **100100 did not fire** | `terminal/11_*` |
+| 3. Rule tuning | 100100: frequency 10/timeframe 60 -> 5/10 (still 0) -> **4/10** | `terminal/12_*`, `configs/manager_local_rules.xml.*` |
+| 4C. Ransomware run 3 (tuned) | 100100 x3 (lvl 12) + 100101 x3 (lvl 14) | `terminal/14_*`, `11b_*`, `17_*`, `screenshots/03_*` |
+| 4A screenshot | re-ran brute force for a viewer screenshot | `terminal/18_*`, `screenshots/06_*` |
+| Wrap-up | `docker compose down` | `terminal/19_*` |
+| Exfiltration answer | written (auditd/who-data + connect events + correlation rule) | report section 7 |
+| Report | `report/main.tex` -> `report/main.pdf`, 18 pages, 0 errors/warnings/overfull, every page inspected | `report/` |
+
+Why 100100 needed tuning: both rules count 554 events; 100101 (threshold 5, `.locked`) fires
+first and the shared count appears to reset, so 100100 only fires once its threshold is below 5.
+
+## Remaining
+- Fill `\TODO{Name}`, `\TODO{ID}`, `\TODO{Course}` on the title page of `report/main.tex`, recompile
+  (`cd report && pdflatex main.tex` x3).
+- Regenerate the chart if data changes: `python3 report/scripts/make_alert_chart.py` (run from `report/`).
 
 ## Session notes
-- Previous session was interrupted several times by a safety classifier on routine
-  docker commands; user chose to continue in a fresh session.
+- The session was interrupted several times by a safety classifier on routine docker commands;
+  the user asked to continue in the same session, and the remaining work was completed.

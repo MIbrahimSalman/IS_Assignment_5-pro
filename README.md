@@ -18,7 +18,11 @@ used to detect SSH brute force, SQL injection and simulated ransomware with Wazu
 │   ├── terminal/          ← command transcripts, numbered in task order
 │   ├── configs/           ← agent ossec.conf before/after edits
 │   └── screenshots/       ← browser screenshots (alert viewer, Juice Shop)
-└── report/                ← (to do) LaTeX source, figures and compiled PDF
+└── report/                ← THE DELIVERABLE
+    ├── main.tex           ← LaTeX source
+    ├── main.pdf           ← compiled report (18 pages)
+    ├── figures/           ← cropped screenshots + generated chart
+    └── scripts/           ← make_alert_chart.py (builds figures/alert_counts.png)
 ```
 
-Start with `docs/PROGRESS.md`.
+Deliverable: `report/main.pdf`. For context in a new session, start with `docs/PROGRESS.md`.
