@@ -1,0 +1,3 @@
+host:siem-lab $# docker exec wazuh-manager /var/ossec/bin/agent-control -l
+OCI runtime exec failed: exec failed: unable to start container process: exec: "/var/ossec/bin/agent-control": stat /var/ossec/bin/agent-control: no such file or directory
+

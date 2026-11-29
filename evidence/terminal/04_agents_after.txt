@@ -1,0 +1,10 @@
+host:siem-lab $# docker exec wazuh-manager /var/ossec/bin/agent_control -l
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: f04a403eb6e4 (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: ccf1c832ac9a, IP: any, Active
+   ID: 002, Name: 56dedd0d6aab, IP: any, Active
+
+List of agentless devices:
+
+

@@ -1,0 +1,17 @@
+host:siem-lab $# docker exec wazuh-manager /var/ossec/bin/agent_control -l
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: f04a403eb6e4 (server), IP: 127.0.0.1, Active/Local
+
+List of agentless devices:
+
+
+host:siem-lab $# docker compose logs web-server client-workstation | grep siem-lab
+client-workstation  | [siem-lab] WAZUH_MANAGER not set — agent will stay un-enrolled (lab task #1).
+client-workstation  | [siem-lab] WARNING: wazuh-control start failed.
+client-workstation  | [siem-lab] client-workstation ready. Sensitive files: /home/student/Documents/sensitive-files
+web-server          | [siem-lab] WAZUH_MANAGER not set — agent will stay un-enrolled (lab task #1).
+web-server          | [siem-lab] WARNING: wazuh-control start failed.
+web-server          | [siem-lab] starting services (rsyslog, sshd, nginx, juice-shop)...
+web-server          | 2026-11-29 14:49:01,310 INFO Included extra file "/etc/supervisor/conf.d/siem-lab.conf" during parsing
+

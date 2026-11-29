@@ -1,0 +1,21 @@
+root@wazuh-manager:/# grep -v '^\s*$' /var/ossec/etc/rules/local_rules.xml | sed -n '/<group/,$p'
+<group name="ransomware,syscheck,">
+  <!-- Primary rule: correlated burst of syscheck file-add events -->
+  <rule id="100100" level="12" frequency="10" timeframe="60">
+    <if_matched_sid>554</if_matched_sid>
+    <description>Ransomware-like behavior: burst of file-added syscheck events detected (more than "frequency" events within "timeframe" seconds).</description>
+    <mitre>
+      <id>T1486</id>
+    </mitre>
+  </rule>
+  <!-- Sharper signal: burst of events whose path ends in the ransomware's
+       ".locked" extension. Same two tweakable parameters. -->
+  <rule id="100101" level="14" frequency="5" timeframe="60">
+    <if_matched_sid>554</if_matched_sid>
+    <regex>\.locked</regex>
+    <description>Ransomware detonation confirmed: files renamed to *.locked.</description>
+    <mitre>
+      <id>T1486</id>
+    </mitre>
+  </rule>
+</group>

@@ -1,0 +1,37 @@
+root@client-workstation:/# grep -A2 -B2 'Monitoring path.*$' /var/ossec/logs/ossec.log | grep -A2 "Monitoring path: '$" | tail -3
+2026/11/29 14:51:43 wazuh-syscheckd: INFO: (6003): Monitoring path: '
+      /home/student/Documents/sensitive-files
+', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | realtime'.
+root@client-workstation:/# grep -n 'sensitive-files' /var/ossec/etc/ossec.conf
+154:    <directories realtime="yes" check_all="yes">/home/student/Documents/sensitive-files</directories>
+root@client-workstation:/# /var/ossec/bin/wazuh-control restart
+Killing wazuh-modulesd... 
+Killing wazuh-logcollector... 
+Killing wazuh-syscheckd... 
+Killing wazuh-agentd... 
+Killing wazuh-execd... 
+Process wazuh-modulesd couldn't be terminated. It will be killed.
+Wazuh v4.14.10 Stopped
+Starting Wazuh v4.14.10...
+Started wazuh-execd...
+Started wazuh-agentd...
+Started wazuh-syscheckd...
+Started wazuh-logcollector...
+Started wazuh-modulesd...
+Completed.
+root@client-workstation:/# grep -E 'Monitoring path.*sensitive|real time monitoring.*sensitive' /var/ossec/logs/ossec.log | tail -2
+2026/11/29 14:53:19 wazuh-syscheckd: INFO: (6003): Monitoring path: '/home/student/Documents/sensitive-files', with options 'size | permissions | owner | group | mtime | inode | hash_md5 | hash_sha1 | hash_sha256 | realtime'.
+2026/11/29 14:53:19 wazuh-syscheckd: INFO: (6016): Directory set for real time monitoring: '/home/student/Documents/sensitive-files'.
+root@client-workstation:/# touch /home/student/Documents/sensitive-files/fim_probe.txt
+root@wazuh-manager:/# grep -B2 -A8 'fim_probe' /var/ossec/logs/alerts/alerts.log
+2026 Nov 29 14:53:38 (56dedd0d6aab) any->syscheck
+Rule: 554 (level 5) -> 'File added to the system.'
+File '/home/student/Documents/sensitive-files/fim_probe.txt' added
+Mode: realtime
+
+Attributes:
+ - Size: 0
+ - Permissions: rw-rw-rw-
+ - Date: Sun Nov 29 14:53:38 2026
+ - Inode: 1933425
+ - User: root (0)
