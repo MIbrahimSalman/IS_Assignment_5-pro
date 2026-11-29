@@ -1,0 +1,16 @@
+== Run 1: original rule (100100 frequency=10 timeframe=60)
+16:41:36  rule    550  lvl  7  x5    56dedd0d6aab  Integrity checksum changed.
+16:41:36  rule    554  lvl  5  x17   56dedd0d6aab  File added to the system.
+16:41:36  rule 100101  lvl 14  x4    56dedd0d6aab  Ransomware detonation confirmed: files renamed to *.locked.
+16:41:36  rule    553  lvl  7  x5    56dedd0d6aab  File deleted.
+== Run 2: 100100 frequency=5 timeframe=10
+16:42:29  rule    554  lvl  5  x16   56dedd0d6aab  File added to the system.
+16:42:29  rule 100101  lvl 14  x3    56dedd0d6aab  Ransomware detonation confirmed: files renamed to *.locked.
+16:42:30  rule    550  lvl  7  x6    56dedd0d6aab  Integrity checksum changed.
+16:42:30  rule    553  lvl  7  x3    56dedd0d6aab  File deleted.
+== Run 3: 100100 frequency=4 timeframe=10 (final)
+16:43:19  rule    554  lvl  5  x12   56dedd0d6aab  File added to the system.
+16:43:19  rule 100100  lvl 12  x3    56dedd0d6aab  Ransomware-like behavior: burst of file-added syscheck events detected (more than "frequency" events within "timeframe" seconds).
+16:43:19  rule 100101  lvl 14  x3    56dedd0d6aab  Ransomware detonation confirmed: files renamed to *.locked.
+16:43:19  rule    553  lvl  7  x3    56dedd0d6aab  File deleted.
+16:43:19  rule    550  lvl  7  x7    56dedd0d6aab  Integrity checksum changed.

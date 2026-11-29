@@ -1,0 +1,14 @@
+root@wazuh-manager:/# grep -B1 -A4 -m1 'Rule: 5763' /var/ossec/logs/alerts/alerts.log ; grep -B1 -A4 -m1 'Rule: 40112' /var/ossec/logs/alerts/alerts.log
+2026 Nov 29 14:55:12 (ccf1c832ac9a) any->/var/log/auth.log
+Rule: 5763 (level 10) -> 'sshd: brute force trying to get access to the system. Authentication failed.'
+Src IP: 172.18.0.2
+Src Port: 55610
+User: student
+2026-11-29T14:55:10.907829+00:00 ccf1c832ac9a sshd[811]: Failed password for student from 172.18.0.2 port 55610 ssh2
+
+2026 Nov 29 14:55:18 (ccf1c832ac9a) any->/var/log/auth.log
+Rule: 40112 (level 12) -> 'Multiple authentication failures followed by a success.'
+Src IP: 172.18.0.2
+Src Port: 55640
+User: student
+2026-11-29T14:55:17.720899+00:00 ccf1c832ac9a sshd[810]: Accepted password for student from 172.18.0.2 port 55640 ssh2

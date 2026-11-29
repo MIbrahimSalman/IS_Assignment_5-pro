@@ -1,0 +1,20 @@
+host:siem-lab $# docker compose down
+ Container client-workstation Stopping 
+ Container attacker Stopping 
+ Container web-server Stopping 
+ Container web-server Stopped 
+ Container web-server Removing 
+ Container web-server Removed 
+ Container attacker Stopped 
+ Container attacker Removing 
+ Container attacker Removed 
+ Container client-workstation Stopped 
+ Container client-workstation Removing 
+ Container client-workstation Removed 
+ Container wazuh-manager Stopping 
+ Container wazuh-manager Stopped 
+ Container wazuh-manager Removing 
+ Container wazuh-manager Removed 
+ Network siem-lab_default Removing 
+ Network siem-lab_default Removed 
+

@@ -1,0 +1,58 @@
+root@client-workstation:/# /usr/local/bin/detonate_ransomware.sh
+[detonate] 1/4 staging files...
+[detonate] 2/4 simulating mass file staging (unique per run)...
+[detonate] 3/4 'encrypting' original files -> *.locked ...
+[detonate] 4/4 dropping ransom note...
+[detonate] done. Files:
+.enc_1795970496_1.locked
+.enc_1795970496_10.locked
+.enc_1795970496_11.locked
+.enc_1795970496_12.locked
+.enc_1795970496_13.locked
+.enc_1795970496_14.locked
+.enc_1795970496_15.locked
+.enc_1795970496_2.locked
+.enc_1795970496_3.locked
+.enc_1795970496_4.locked
+.enc_1795970496_5.locked
+.enc_1795970496_6.locked
+.enc_1795970496_7.locked
+.enc_1795970496_8.locked
+.enc_1795970496_9.locked
+.enc_1795970549_1.locked
+.enc_1795970549_10.locked
+.enc_1795970549_11.locked
+.enc_1795970549_12.locked
+.enc_1795970549_13.locked
+.enc_1795970549_14.locked
+.enc_1795970549_15.locked
+.enc_1795970549_2.locked
+.enc_1795970549_3.locked
+.enc_1795970549_4.locked
+.enc_1795970549_5.locked
+.enc_1795970549_6.locked
+.enc_1795970549_7.locked
+.enc_1795970549_8.locked
+.enc_1795970549_9.locked
+.enc_1795970599_1.locked
+.enc_1795970599_10.locked
+.enc_1795970599_11.locked
+.enc_1795970599_12.locked
+.enc_1795970599_13.locked
+.enc_1795970599_14.locked
+.enc_1795970599_15.locked
+.enc_1795970599_2.locked
+.enc_1795970599_3.locked
+.enc_1795970599_4.locked
+.enc_1795970599_5.locked
+.enc_1795970599_6.locked
+.enc_1795970599_7.locked
+.enc_1795970599_8.locked
+.enc_1795970599_9.locked
+README_RESTORE.txt
+README_RESTORE.txt.locked
+admin_credentials.txt.locked
+board_minutes_q4.docx.locked
+customers_pii.csv.locked
+network_diagram.txt.locked
+payroll_2026.csv.locked

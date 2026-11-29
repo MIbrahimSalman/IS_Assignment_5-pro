@@ -1,0 +1,7 @@
+16:43:06  rule  31122  lvl  5  x18   ccf1c832ac9a  Web server 500 error code (Internal Error).
+16:43:06  rule  31103  lvl  7  x9    ccf1c832ac9a  SQL injection attempt.
+16:43:06  rule  31164  lvl  6  x1    ccf1c832ac9a  SQL injection attempt.
+16:43:08  rule  31106  lvl  6  x14   ccf1c832ac9a  A web attack returned code 200 (success).
+16:43:10  rule  31171  lvl  6  x20   ccf1c832ac9a  SQL injection attempt.
+16:43:10  rule  31152  lvl 10  x1    ccf1c832ac9a  Multiple SQL injection attempts from same source ip.
+16:43:10  rule  31162  lvl 10  x1    ccf1c832ac9a  Multiple web server 500 error code (Internal Error).

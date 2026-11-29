@@ -1,0 +1,7 @@
+14:55:06  rule   5503  lvl  5  x4    ccf1c832ac9a  PAM: User login failed.
+14:55:08  rule   5760  lvl  5  x18   ccf1c832ac9a  sshd: authentication failed.
+14:55:12  rule   5763  lvl 10  x1    ccf1c832ac9a  sshd: brute force trying to get access to the system. Authentication failed.
+14:55:18  rule   5501  lvl  3  x1    ccf1c832ac9a  PAM: Login session opened.
+14:55:18  rule  40112  lvl 12  x1    ccf1c832ac9a  Multiple authentication failures followed by a success.
+14:55:18  rule   5502  lvl  3  x1    ccf1c832ac9a  PAM: Login session closed.
+14:55:20  rule   2502  lvl 10  x3    ccf1c832ac9a  syslog: User missed the password more than one time

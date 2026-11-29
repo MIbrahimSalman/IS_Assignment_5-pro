@@ -1,0 +1,14 @@
+root@wazuh-manager:/# grep -B1 -A4 -m1 'Rule: 31103' /var/ossec/logs/alerts/alerts.log ; grep -B1 -A4 -m1 'Rule: 31152' /var/ossec/logs/alerts/alerts.log
+2026 Nov 29 16:43:06 (ccf1c832ac9a) any->/var/log/nginx/access.log
+Rule: 31103 (level 7) -> 'SQL injection attempt.'
+Src IP: 172.18.0.2
+172.18.0.2 - - [29/Nov/2026:16:43:06 +0000] "GET /rest/products/search?q=1'%20UNION%20SELECT%20NULL-- HTTP/1.1" 500 994 "-" "curl/8.5.0"
+
+** Alert 1795970586.73741: - web,accesslog,attack,sql_injection,pci_dss_6.5,pci_dss_11.4,pci_dss_6.5.1,gdpr_IV_35.7.d,nist_800_53_SA.11,nist_800_53_SI.4,tsc_CC6.6,tsc_CC7.1,tsc_CC8.1,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,
+
+2026 Nov 29 16:43:10 (ccf1c832ac9a) any->/var/log/nginx/access.log
+Rule: 31152 (level 10) -> 'Multiple SQL injection attempts from same source ip.'
+Src IP: 172.18.0.2
+172.18.0.2 - - [29/Nov/2026:16:43:09 +0000] "GET /rest/products/search?q=1%27%20AND%20%28SELECT%205734%20FROM%20%28SELECT%28SLEEP%282%29%29%29JEWk%29%20AND%20%27nFGR%27%3D%27nFGR HTTP/1.1" 500 968 "-" "sqlmap/1.8.4#stable (https://sqlmap.org)"
+172.18.0.2 - - [29/Nov/2026:16:43:09 +0000] "GET /rest/products/search?q=1%27%29%20AND%20%28SELECT%205734%20FROM%20%28SELECT%28SLEEP%282%29%29%29JEWk%29%20AND%20%28%27YARw%27%3D%27YARw HTTP/1.1" 500 968 "-" "sqlmap/1.8.4#stable (https://sqlmap.org)"
+172.18.0.2 - - [29/Nov/2026:16:43:09 +0000] "GET /rest/products/search?q=1%27%3BSELECT%20DBMS_PIPE.RECEIVE_MESSAGE%28CHR%2884%29%7C%7CCHR%2881%29%7C%7CCHR%2876%29%7C%7CCHR%2877%29%2C2%29%20FROM%20DUAL-- HTTP/1.1" 500 986 "-" "sqlmap/1.8.4#stable (https://sqlmap.org)"
