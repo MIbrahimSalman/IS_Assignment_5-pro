@@ -89,9 +89,10 @@
 {\Large\color{cNeutral} Lab report: Wazuh manager, two agents, three attacks\par}
 \vspace{2cm}
 \begin{tabular}{rl}
-Name: & \TODO{Name}\\
-Student ID: & \TODO{ID}\\
-Course: & \TODO{Course}\\
+Name: & Fatima Malik\\
+Roll no: & 23L-0826\\
+Course: & Information Security\\
+Section: & 7H\\
 Date: & 29 November 2026
 \end{tabular}
 \vfill
@@ -689,50 +690,7 @@ host:siem-lab $ docker compose down
  Network siem-lab_default Removed
 \end{lstlisting}
 
-% ================================================================ Exfiltration
-\section{Detecting data exfiltration (conceptual question)}
-\label{sec:exfil}
-
-\textbf{What's asked.} Suppose we now want to detect another kind of attack: \emph{data exfiltration} over the network, meaning a malicious process copying the files in \texttt{sensitive-files} out to some other IP address. What extra steps would the agent configuration and the server rules need? A brief, conceptual answer is enough.
-
-\textbf{Why the current setup can't see it.} FIM (syscheck) reports files being \emph{added, changed or deleted}. Exfiltration only \emph{reads} the files and sends them over the network, so nothing in the folder changes and no 550/553/554 event is produced. We need two new kinds of data, \emph{who read the file} and \emph{who opened a network connection}, and a rule that links them (Figure~\ref{fig:exfil}).
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}
-  \node[data,text width=3.4cm] (a1) at (0,1.15) {\textbf{read} of a file in\\sensitive-files\\{\scriptsize(process, user, file)}};
-  \node[data,text width=3.4cm] (a2) at (0,-1.15) {\textbf{outbound connect}\\{\scriptsize(process, destination IP, port)}};
-  \node[op,text width=3.3cm] (r) at (5.6,0) {manager rules:\\same process,\\within N seconds,\\IP not on allow-list};
-  \node[outcome,right=1.1cm of r,draw=cAlert,fill=cAlert!8,text=cAlert,text width=2.6cm] (al) {\textbf{high-level alert:}\\possible exfiltration};
-  \draw[flow] (a1.east) -- (r); \draw[flow] (a2.east) -- (r); \draw[flow,cAlert] (r) -- (al);
-  \node[above=0.1cm of a1,font=\scriptsize\bfseries,text=cInput] {agent (client-workstation)};
-  \node[above=0.1cm of r,font=\scriptsize\bfseries,text=cProcess] {wazuh-manager};
-\end{tikzpicture}
-\caption{Concept: neither event is suspicious alone. A process that reads the sensitive files \emph{and then} connects to an unknown IP is. This is the same correlation idea used for ransomware in Task~3.}
-\label{fig:exfil}
-\end{figure}
-
-\textbf{Extra agent steps (client-workstation).}
-\begin{enumerate}[itemsep=2pt]
-  \item \textbf{Record who reads the files.} Install the Linux audit system (\emph{auditd}, which logs system calls, i.e.\ requests a program makes to the operating system). Add a watch rule on the \texttt{sensitive-files} folder for \emph{read} access, with a tag (key). Alternatively, turn on Wazuh's \emph{who-data} option for that directory. It uses auditd to attach the user and process name to each file event.
-  \item \textbf{Record outbound network connections.} Add an audit rule for the \texttt{connect} system call, so every outgoing connection is logged with the process and the destination IP. Another option is to collect connection lists periodically with a Wazuh \emph{command} \texttt{localfile} (for example a socket listing such as \texttt{ss -tnp}).
-  \item \textbf{Ship the new log to the manager.} Add a \texttt{<localfile>} block with \texttt{log\_format} \texttt{audit} for \texttt{/var/log/audit/audit.log}, the same idea as adding \texttt{auth.log} in Task~2.
-\end{enumerate}
-
-\textbf{Extra server steps (wazuh-manager, \texttt{local\_rules.xml}).}
-\begin{enumerate}[itemsep=2pt]
-  \item A low-level rule that matches audit events carrying the ``sensitive read'' key.
-  \item A rule that matches outbound-connection audit events. Use a \emph{CDB list} (a lookup list of known-good IPs) to ignore allowed destinations.
-  \item A high-level \textbf{correlation rule} that fires when the same process (\texttt{same\_field} on the process ID or executable) does both within a short \texttt{timeframe}. A \texttt{frequency} threshold can also catch many files read in a burst, much like rule 100100.
-  \item Optionally, an \emph{active response} (an automatic action) that blocks the destination IP with the firewall or kills the process. Network-side data, such as firewall logs or an IDS like Suricata reporting unusually large uploads, can be ingested as a second signal.
-\end{enumerate}
-
-\begin{answerbox}[title={Answer (brief)}]
-FIM alone cannot see exfiltration, because reading and sending a file does not change it. The agent must also collect \textbf{file-read events} (auditd watch or who-data on the folder) and \textbf{outbound-connection events} (auditd \texttt{connect} rule or a periodic connection list), and ship the audit log to the manager. On the manager, new rules decode those events and a \textbf{correlation rule} raises a high-level alert when the \emph{same process} reads the sensitive files and then connects to a \emph{non-allow-listed IP} within a short time window. An active response to block the IP can be added on top.
-\end{answerbox}
-
-% ================================================================ appendix
-\appendix
+% ================================================================ evidence
 \section{Evidence files}
 \label{sec:evidence}
 All raw evidence is in the repository's \texttt{evidence/} folder (Table~\ref{tab:evidence}).
@@ -774,5 +732,51 @@ configs/*\_ossec.conf.\{orig,modified\} & Agent configs before and after Task 2\
 configs/manager\_local\_rules.xml.\{orig,tuned\} & Rules before and after tuning\\
 screenshots/*.png & Full-size browser screenshots\\
 \end{longtable}
+
+% ================================================================ Exfiltration
+\section{Answer to the question: detecting data exfiltration}
+\label{sec:exfil}
+
+\begin{notebox}[title={Question (from the assignment)}]
+Suppose we now want to detect another kind of attack: data exfiltration over the network. We want to watch the same sensitive-files folder on client workstation, and if a malicious process tried to send these files to some other IP, we want to be alerted. Explore what extra steps will be required for the agent configuration and rule definitions on wazuh server. Answer briefly. Exact file changes are not required, just explain the concept.
+\end{notebox}
+
+\emph{Data exfiltration} means a malicious process copying the files in \texttt{sensitive-files} out to some other IP address.
+
+\textbf{Why the current setup can't see it.} FIM (syscheck) reports files being \emph{added, changed or deleted}. Exfiltration only \emph{reads} the files and sends them over the network, so nothing in the folder changes and no 550/553/554 event is produced. We need two new kinds of data, \emph{who read the file} and \emph{who opened a network connection}, and a rule that links them (Figure~\ref{fig:exfil}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[data,text width=3.4cm] (a1) at (0,1.15) {\textbf{read} of a file in\\sensitive-files\\{\scriptsize(process, user, file)}};
+  \node[data,text width=3.4cm] (a2) at (0,-1.15) {\textbf{outbound connect}\\{\scriptsize(process, destination IP, port)}};
+  \node[op,text width=3.3cm] (r) at (5.6,0) {manager rules:\\same process,\\within N seconds,\\IP not on allow-list};
+  \node[outcome,right=1.1cm of r,draw=cAlert,fill=cAlert!8,text=cAlert,text width=2.6cm] (al) {\textbf{high-level alert:}\\possible exfiltration};
+  \draw[flow] (a1.east) -- (r); \draw[flow] (a2.east) -- (r); \draw[flow,cAlert] (r) -- (al);
+  \node[above=0.1cm of a1,font=\scriptsize\bfseries,text=cInput] {agent (client-workstation)};
+  \node[above=0.1cm of r,font=\scriptsize\bfseries,text=cProcess] {wazuh-manager};
+\end{tikzpicture}
+\caption{Concept: neither event is suspicious alone. A process that reads the sensitive files \emph{and then} connects to an unknown IP is. This is the same correlation idea used for ransomware in Task~3.}
+\label{fig:exfil}
+\end{figure}
+
+\textbf{Extra agent steps (client-workstation).}
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Record who reads the files.} Install the Linux audit system (\emph{auditd}, which logs system calls, i.e.\ requests a program makes to the operating system). Add a watch rule on the \texttt{sensitive-files} folder for \emph{read} access, with a tag (key). Alternatively, turn on Wazuh's \emph{who-data} option for that directory. It uses auditd to attach the user and process name to each file event.
+  \item \textbf{Record outbound network connections.} Add an audit rule for the \texttt{connect} system call, so every outgoing connection is logged with the process and the destination IP. Another option is to collect connection lists periodically with a Wazuh \emph{command} \texttt{localfile} (for example a socket listing such as \texttt{ss -tnp}).
+  \item \textbf{Ship the new log to the manager.} Add a \texttt{<localfile>} block with \texttt{log\_format} \texttt{audit} for \texttt{/var/log/audit/audit.log}, the same idea as adding \texttt{auth.log} in Task~2.
+\end{enumerate}
+
+\textbf{Extra server steps (wazuh-manager, \texttt{local\_rules.xml}).}
+\begin{enumerate}[itemsep=2pt]
+  \item A low-level rule that matches audit events carrying the ``sensitive read'' key.
+  \item A rule that matches outbound-connection audit events. Use a \emph{CDB list} (a lookup list of known-good IPs) to ignore allowed destinations.
+  \item A high-level \textbf{correlation rule} that fires when the same process (\texttt{same\_field} on the process ID or executable) does both within a short \texttt{timeframe}. A \texttt{frequency} threshold can also catch many files read in a burst, much like rule 100100.
+  \item Optionally, an \emph{active response} (an automatic action) that blocks the destination IP with the firewall or kills the process. Network-side data, such as firewall logs or an IDS like Suricata reporting unusually large uploads, can be ingested as a second signal.
+\end{enumerate}
+
+\begin{answerbox}[title={Answer (brief)}]
+FIM alone cannot see exfiltration, because reading and sending a file does not change it. The agent must also collect \textbf{file-read events} (auditd watch or who-data on the folder) and \textbf{outbound-connection events} (auditd \texttt{connect} rule or a periodic connection list), and ship the audit log to the manager. On the manager, new rules decode those events and a \textbf{correlation rule} raises a high-level alert when the \emph{same process} reads the sensitive files and then connects to a \emph{non-allow-listed IP} within a short time window. An active response to block the IP can be added on top.
+\end{answerbox}
 
 \end{document}

@@ -49,15 +49,15 @@ observed; the success is reported via 40112 + 5501. Say so honestly in the repor
 | 4A screenshot | re-ran brute force for a viewer screenshot | `terminal/18_*`, `screenshots/06_*` |
 | Wrap-up | `docker compose down` | `terminal/19_*` |
 | Exfiltration answer | written (auditd/who-data + connect events + correlation rule) | report section 7 |
-| Report | `report/main.tex` -> `report/main.pdf`, 18 pages, 0 errors/warnings/overfull, every page inspected | `report/` |
+| Report | `report/23l-0826_Assignmmet5.tex` -> `.pdf`, 18 pages, 0 errors/warnings/overfull, every page inspected | `report/` |
 
 Why 100100 needed tuning: both rules count 554 events; 100101 (threshold 5, `.locked`) fires
 first and the shared count appears to reset, so 100100 only fires once its threshold is below 5.
 
 ## Remaining
-- Fill `\TODO{Name}`, `\TODO{ID}`, `\TODO{Course}` on the title page of `report/main.tex`, recompile
-  (`cd report && pdflatex main.tex` x3).
-- Regenerate the chart if data changes: `python3 report/scripts/make_alert_chart.py` (run from `report/`).
+- Nothing. Title page filled (Fatima Malik, 23L-0826, Information Security, 7H); exfiltration
+  question quoted and answered as the final section (8). Rebuild: `cd report && pdflatex 23l-0826_Assignmmet5.tex` x3.
+- Chart: `python3 scripts/make_alert_chart.py` (run from `report/`).
 
 ## Session notes
 - The session was interrupted several times by a safety classifier on routine docker commands;

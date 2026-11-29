@@ -19,10 +19,10 @@ used to detect SSH brute force, SQL injection and simulated ransomware with Wazu
 │   ├── configs/           ← agent ossec.conf before/after edits
 │   └── screenshots/       ← browser screenshots (alert viewer, Juice Shop)
 └── report/                ← THE DELIVERABLE
-    ├── main.tex           ← LaTeX source
-    ├── main.pdf           ← compiled report (18 pages)
+    ├── 23l-0826_Assignmmet5.tex          ← LaTeX source
+    ├── 23l-0826_Assignmmet5.pdf ← compiled report (18 pages)
     ├── figures/           ← cropped screenshots + generated chart
     └── scripts/           ← make_alert_chart.py (builds figures/alert_counts.png)
 ```
 
-Deliverable: `report/main.pdf`. For context in a new session, start with `docs/PROGRESS.md`.
+Deliverable: `report/23l-0826_Assignmmet5.pdf`. For context in a new session, start with `docs/PROGRESS.md`.
